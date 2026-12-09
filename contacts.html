@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты | ДИАС-АВТО</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- ШАПКА -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="На главную">
+                <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+            </a>
+            <nav class="main-nav" id="mainNav">
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">О магазине</a>
+                <a href="contacts.html" style="color: var(--text-main);">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                  <!-- Кнопка переключения темы -->
+                <button class="btn-icon" id="themeToggleBtn" aria-label="Переключить тему" title="Сменить тему">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <a href="cart.html" class="btn-icon" aria-label="Корзина">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="https://wa.me/996507378235" target="_blank" class="btn-icon whatsapp-link desktop-whatsapp" aria-label="Написать в WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-whatsapp"></i>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 60px; padding-bottom: 80px;">
+        
+        <h1 class="section-title">Наши контакты</h1>
+
+        <div class="contacts-layout">
+            
+            <!-- Левая часть: Информация -->
+            <div class="contact-info-wrapper">
+                <div class="contact-card">
+                    <h2>Как нас найти</h2>
+                    <p class="text-muted" style="margin-bottom: 32px;">Ждем вас в нашем магазине. Если вам удобнее заказать удаленно — напишите нам в WhatsApp.</p>
+                    
+                    <div class="contact-methods">
+                        <!-- Адрес -->
+                        <div class="contact-method">
+                            <div class="method-icon"><i class="fa-solid fa-location-dot text-accent"></i></div>
+                            <div class="method-details">
+                                <span>Адрес магазина</span>
+                                <strong>г. Каракол, Иссык-кульская улица, №15 (1 этаж)</strong>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp / Телефон -->
+                        <div class="contact-method">
+                            <div class="method-icon"><i class="fa-brands fa-whatsapp text-whatsapp"></i></div>
+                            <div class="method-details">
+                                <span>Телефон и WhatsApp</span>
+                                <a href="https://wa.me/996507378235" target="_blank" class="method-link">
+                                    <strong>+996 507 378 235</strong>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Режим работы -->
+                        <div class="contact-method">
+                            <div class="method-icon"><i class="fa-solid fa-clock text-accent"></i></div>
+                            <div class="method-details">
+                                <span>Режим работы</span>
+                                <strong>Пн - Сб: с 09:00 до 18:00</strong>
+                                <small>Воскресенье — выходной</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/996507378235" target="_blank" class="btn btn-primary btn-wa-cta" style="width: 100%; margin-top: 32px;">
+                        <i class="fa-brands fa-whatsapp"></i> Написать в WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Правая часть: Карта -->
+            <div class="map-wrapper">
+                <!-- Встроенная карта Google Maps по адресу: Каракол, Иссык-кульская 15 -->
+                <iframe 
+                    src="https://maps.google.com/maps?q=%D0%9A%D0%B0%D1%80%D0%B0%D0%BA%D0%BE%D0%BB,%20%D0%98%D1%81%D1%81%D1%8B%D0%BA-%D0%BA%D1%83%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F%2015&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                    title="Карта проезда к магазину ДИАС-АВТО"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+                </a>
+                <p>Магазин автозапчастей в г. Каракол.</p>
+            </div>
+            <div class="footer-contacts">
+                <h3>Контакты</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Иссык-кульская улица, №15 (1 этаж)</p>
+                <p>
+                    <a href="https://wa.me/996507378235" target="_blank" class="phone-link">
+                        <i class="fa-brands fa-whatsapp text-whatsapp"></i> +996 507 378 235
+                    </a>
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Меню</h3>
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">О нас</a>
+                <a href="admin.html" class="admin-link">Вход для админа</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2027 ДИАС-АВТО. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/996507378235" target="_blank" class="floating-whatsapp" aria-label="Написать в WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

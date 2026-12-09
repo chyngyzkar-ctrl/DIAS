@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина | ДИАС-АВТО</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- ШАПКА -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="На главную">
+                <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+            </a>
+            <nav class="main-nav" id="mainNav">
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">О магазине</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                  <!-- Кнопка переключения темы -->
+                <button class="btn-icon" id="themeToggleBtn" aria-label="Переключить тему" title="Сменить тему">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <a href="cart.html" class="btn-icon" aria-label="Корзина">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="https://wa.me/996507378235" target="_blank" class="btn-icon whatsapp-link desktop-whatsapp" aria-label="Написать в WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-whatsapp"></i>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 80px;">
+        <h1 class="section-title">Корзина</h1>
+
+        <!-- Если корзина пуста -->
+        <div id="emptyCart" style="display: none; text-align: center; padding: 60px 0;">
+            <i class="fa-solid fa-cart-arrow-down text-muted" style="font-size: 4rem; margin-bottom: 20px; opacity: 0.5;"></i>
+            <h2>Ваша корзина пуста</h2>
+            <p class="text-muted" style="margin-bottom: 24px;">Перейдите в каталог, чтобы найти нужные запчасти.</p>
+            <a href="catalog.html" class="btn btn-primary">Перейти в каталог</a>
+        </div>
+
+        <!-- Основной контент корзины -->
+        <div id="cartContent" class="cart-layout" style="display: none;">
+            
+            <!-- Левая часть: Список товаров -->
+            <div class="cart-items-section">
+                <div id="cartItemsList">
+                    <!-- Сюда JS будет рендерить товары -->
+                </div>
+            </div>
+
+            <!-- Правая часть: Оформление -->
+            <div class="cart-summary">
+                <h2>Оформление заказа</h2>
+                
+                <div class="summary-total">
+                    <span>Итого:</span>
+                    <span id="cartTotalPrice">0 сом</span>
+                </div>
+
+                <form id="checkoutForm" class="admin-form" style="margin-top: 24px;">
+                    <div class="form-group">
+                        <label for="customerName">Ваше имя *</label>
+                        <input type="text" id="customerName" required placeholder="Иван Иванов">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Телефон *</label>
+                        <input type="tel" id="customerPhone" required placeholder="+996 (___) ___-___">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerComment">Комментарий (необязательно)</label>
+                        <textarea id="customerComment" rows="3" placeholder="Например: нужен самовывоз сегодня"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="checkoutBtn" style="width: 100%; margin-top: 10px; height: 50px; font-size: 1.1rem;">
+                        Оформить заказ
+                    </button>
+                    <p id="checkoutError" class="error-msg" style="display: none;"></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Экран успешного заказа -->
+        <div id="successScreen" style="display: none; text-align: center; padding: 60px 0;">
+            <i class="fa-solid fa-circle-check" style="font-size: 5rem; color: var(--whatsapp); margin-bottom: 24px;"></i>
+            <h2 style="font-size: 2rem; margin-bottom: 16px;">Заказ успешно оформлен!</h2>
+            <p class="text-muted" style="margin-bottom: 32px; font-size: 1.1rem;">Мы свяжемся с вами в ближайшее время для подтверждения.</p>
+            
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                <a href="index.html" class="btn btn-secondary">На главную</a>
+                <a href="catalog.html" class="btn btn-primary">Продолжить покупки</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+                </a>
+                <p>Магазин автозапчастей в г. Каракол.</p>
+            </div>
+            <div class="footer-contacts">
+                <h3>Контакты</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Иссык-кульская улица, №15 (1 этаж)</p>
+                <p>
+                    <a href="https://wa.me/996507378235" target="_blank" class="phone-link">
+                        <i class="fa-brands fa-whatsapp text-whatsapp"></i> +996 507 378 235
+                    </a>
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Меню</h3>
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">О нас</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2027 ДИАС-АВТО. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/996507378235" target="_blank" class="floating-whatsapp" aria-label="Написать в WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/cart.js"></script>
+</body>
+</html>

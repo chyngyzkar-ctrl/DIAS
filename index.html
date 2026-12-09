@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <!-- Этот тег критически важен для мобильной версии (масштабирование) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ДИАС-АВТО - магазин автозапчастей в Караколе. Оригинальные детали и качественные аналоги для японских и китайских автомобилей.">
+    <title>ДИАС-АВТО | Автозапчасти в Караколе</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    
+    <!-- Стили здесь будет магия адаптивности -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Оверлей для мобильного меню (затемнение фона) -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- ШАПКА -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="На главную">
+                <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+            </a>
+
+            <!-- Навигация: на ПК горизонтально, на телефоне выезжает сбоку -->
+            <nav class="main-nav" id="mainNav">
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">О магазине</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+
+            <div class="header-actions">
+                  <!-- Кнопка переключения темы -->
+                <button class="btn-icon" id="themeToggleBtn" aria-label="Переключить тему" title="Сменить тему">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <a href="cart.html" class="btn-icon" aria-label="Корзина">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="https://wa.me/996507378235" target="_blank" class="btn-icon whatsapp-link desktop-whatsapp" aria-label="Написать в WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-whatsapp"></i>
+                </a>
+                <!-- Кнопка мобильного меню (на ПК скрыта) -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>Автозапчасти для вашего авто в Караколе</h1>
+                    <p>Оригинальные детали и качественные аналоги. Быстрый подбор по марке и модели автомобиля.</p>
+                </div>
+                
+                <!-- БЛОК ПОДБОРА ПО АВТО -->
+                <div class="car-selector">
+                    <h2>Подберем деталь по авто</h2>
+                    <form class="selector-form" id="carSelectorForm">
+                        <div class="form-group">
+                            <label for="selectMake">Марка</label>
+                            <select id="selectMake" required>
+                                <option value="">Выберите марку</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selectModel">Модель</label>
+                            <select id="selectModel" required disabled>
+                                <option value="">Сначала марку</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selectYear">Год</label>
+                            <select id="selectYear" required disabled>
+                                <option value="">Сначала модель</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Найти запчасти</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- КАТЕГОРИИ -->
+       <section class="categories container">
+    <h2 class="section-title">Популярные категории</h2>
+    <div class="category-grid">
+        <a href="catalog.html?category=engine" class="category-card">
+            <i class="fa-solid fa-gear"></i>
+            <span>Двигатель</span>
+        </a>
+        <a href="catalog.html?category=brakes" class="category-card">
+            <i class="fa-solid fa-compact-disc"></i>
+            <span>Тормоза</span>
+        </a>
+        <a href="catalog.html?category=suspension" class="category-card">
+            <i class="fa-solid fa-car-burst"></i>
+            <span>Подвеска</span>
+        </a>
+        <a href="catalog.html?category=filters" class="category-card">
+            <i class="fa-solid fa-filter"></i>
+            <span>Фильтры</span>
+        </a>
+        <a href="catalog.html?category=oils" class="category-card">
+            <i class="fa-solid fa-oil-can"></i>
+            <span>Масла</span>
+        </a>
+        <a href="catalog.html?category=body" class="category-card">
+            <i class="fa-solid fa-car-side"></i>
+            <span>Кузов</span>
+        </a>
+    </div>
+</section>
+
+        <!-- ПОПУЛЯРНЫЕ ТОВАРЫ -->
+        <section class="products container">
+            <h2 class="section-title">Хиты продаж</h2>
+            <!-- Сетка: на ПК 4 колонки, на телефоне 2 или 1 -->
+            <div class="product-grid" id="featuredProducts">
+                <div class="product-card skeleton"></div>
+                <div class="product-card skeleton"></div>
+                <div class="product-card skeleton"></div>
+                <div class="product-card skeleton"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+                </a>
+                <p>Магазин автозапчастей в г. Каракол.</p>
+            </div>
+            <div class="footer-contacts">
+                <h3>Контакты</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Иссык-кульская улица, №15 (1 этаж)</p>
+                <p>
+                    <a href="https://wa.me/996507378235" target="_blank" class="phone-link">
+                        <i class="fa-brands fa-whatsapp text-whatsapp"></i> +996 507 378 235
+                    </a>
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Меню</h3>
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">О нас</a>
+                <a href="admin.html" class="admin-link">Вход для админа</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2027 ДИАС-АВТО. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Плавающая кнопка WhatsApp -->
+    <a href="https://wa.me/996507378235" target="_blank" class="floating-whatsapp" aria-label="Написать в WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Скрипты -->
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

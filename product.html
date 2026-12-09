@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар | ДИАС-АВТО</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <!-- Стили -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- ШАПКА -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="На главную">
+                <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+            </a>
+            <nav class="main-nav" id="mainNav">
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">О магазине</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                  <!-- Кнопка переключения темы -->
+                <button class="btn-icon" id="themeToggleBtn" aria-label="Переключить тему" title="Сменить тему">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <a href="cart.html" class="btn-icon" aria-label="Корзина">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="https://wa.me/996507378235" target="_blank" class="btn-icon whatsapp-link desktop-whatsapp" aria-label="Написать в WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-whatsapp"></i>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 80px;">
+        
+        <!-- Хлебные крошки -->
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a> <span>/</span>
+            <a href="catalog.html">Каталог</a> <span>/</span>
+            <span id="bcProductName" class="text-muted">Загрузка...</span>
+        </div>
+
+        <!-- Контейнер товара (Скелетон загрузки) -->
+        <div class="product-detail-layout" id="productLayout">
+            <!-- Левая часть: Галерея -->
+            <div class="product-gallery skeleton" id="gallerySkeleton" style="min-height: 400px;"></div>
+            
+            <!-- Правая часть: Информация -->
+            <div class="product-details skeleton" id="detailsSkeleton" style="min-height: 400px;"></div>
+        </div>
+
+        <!-- Реальный контент (скрыт до загрузки) -->
+        <div class="product-detail-layout" id="productContent" style="display: none;">
+            
+            <!-- Левая часть: Фото -->
+            <div class="product-gallery">
+                <div class="main-image-wrap" id="mainImageWrap">
+                    <!-- Сюда JS вставит фото или шестеренку -->
+                </div>
+            </div>
+
+            <!-- Правая часть: Инфо и Кнопки -->
+            <div class="product-details">
+                <div class="product-meta">
+                    <span class="product-category" id="pCategory">Категория</span>
+                    <span class="product-sku" id="pSku">Артикул: ---</span>
+                </div>
+                
+                <h1 class="product-title" id="pName">Название товара</h1>
+                
+                <div class="product-price-block">
+                    <div class="current-price" id="pPrice">0 сом</div>
+                    <div class="old-price" id="pOldPrice" style="display: none;"></div>
+                </div>
+
+                <div class="product-availability" id="pAvailability">
+                    <!-- Статус наличия -->
+                </div>
+
+                <div class="product-description">
+                    <h3>Описание</h3>
+                    <p id="pDesc">Описание отсутствует.</p>
+                </div>
+
+                <!-- Блок покупки -->
+                <div class="purchase-actions">
+                    <div class="qty-selector">
+                        <button type="button" id="qtyMinus"><i class="fa-solid fa-minus"></i></button>
+                        <input type="number" id="pQty" value="1" min="1" max="99" readonly>
+                        <button type="button" id="qtyPlus"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <button class="btn btn-primary btn-add-to-cart" id="addToCartBtn">
+                        <i class="fa-solid fa-cart-plus"></i> В корзину
+                    </button>
+                </div>
+
+                <!-- Кнопка WhatsApp для вопроса по товару -->
+                <a href="#" id="waAskBtn" target="_blank" class="btn btn-secondary btn-wa-ask">
+                    <i class="fa-brands fa-whatsapp text-whatsapp"></i> Спросить об этой детали
+                </a>
+            </div>
+        </div>
+
+        <!-- Сообщение об ошибке (если товар не найден) -->
+        <div id="productError" style="display: none; text-align: center; padding: 60px 0;">
+            <i class="fa-solid fa-triangle-exclamation text-accent" style="font-size: 4rem; margin-bottom: 20px;"></i>
+            <h2>Товар не найден</h2>
+            <p class="text-muted" style="margin-bottom: 24px;">Возможно, он был удален или ссылка неверна.</p>
+            <a href="catalog.html" class="btn btn-primary">Вернуться в каталог</a>
+        </div>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+                </a>
+                <p>Магазин автозапчастей в г. Каракол.</p>
+            </div>
+            <div class="footer-contacts">
+                <h3>Контакты</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Иссык-кульская улица, №15 (1 этаж)</p>
+                <p>
+                    <a href="https://wa.me/996507378235" target="_blank" class="phone-link">
+                        <i class="fa-brands fa-whatsapp text-whatsapp"></i> +996 507 378 235
+                    </a>
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Меню</h3>
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">О нас</a>
+                <a href="admin.html" class="admin-link">Вход для админа</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2027 ДИАС-АВТО. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/996507378235" target="_blank" class="floating-whatsapp" aria-label="Написать в WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Скрипты -->
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/product.js"></script>
+</body>
+</html>

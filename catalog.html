@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог запчастей | ДИАС-АВТО</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <!-- Стили -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Оверлей для мобильного меню -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- ШАПКА (Копия с главной) -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="На главную">
+                <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+            </a>
+            <nav class="main-nav" id="mainNav">
+                <a href="catalog.html" class="active-link" style="color: var(--text-main);">Каталог</a>
+                <a href="about.html">О магазине</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                  <!-- Кнопка переключения темы -->
+                <button class="btn-icon" id="themeToggleBtn" aria-label="Переключить тему" title="Сменить тему">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <a href="cart.html" class="btn-icon" aria-label="Корзина">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="https://wa.me/996507378235" target="_blank" class="btn-icon whatsapp-link desktop-whatsapp" aria-label="Написать в WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-whatsapp"></i>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 80px;">
+        
+        <!-- Заголовок и поиск -->
+        <div class="catalog-header">
+            <h1 class="section-title" style="margin-bottom: 0;">Каталог запчастей</h1>
+            
+            <div class="catalog-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Поиск по названию или артикулу...">
+            </div>
+        </div>
+
+        <!-- Макет каталога (Сайдбар + Товары) -->
+        <div class="catalog-layout">
+            
+            <!-- БОКОВАЯ ПАНЕЛЬ (ФИЛЬТРЫ) -->
+            <aside class="catalog-sidebar" id="catalogSidebar">
+                <div class="filter-group">
+                    <h3>Категории</h3>
+                    <ul class="filter-list" id="categoryFilters">
+                        <!-- Сюда JS подгрузит категории -->
+                        <li><label><input type="radio" name="category" value="" checked> Все категории</label></li>
+                    </ul>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Цена (сом)</h3>
+                    <div class="price-inputs">
+                        <input type="number" id="minPrice" placeholder="От" min="0">
+                        <span>—</span>
+                        <input type="number" id="maxPrice" placeholder="До" min="0">
+                    </div>
+                    <button class="btn btn-secondary" id="applyPriceBtn" style="width: 100%; margin-top: 10px; font-size: 0.875rem;">Применить</button>
+                </div>
+
+                <!-- Кнопка для мобильных (показать фильтры) -->
+                <button class="btn btn-primary mobile-filter-btn" id="closeFilterBtn" style="display: none; margin-top: 20px;">Показать товары</button>
+            </aside>
+
+            <!-- ОСНОВНОЙ КОНТЕНТ -->
+            <section class="catalog-content">
+                <!-- Панель инструментов (Сортировка, мобильная кнопка фильтра) -->
+                <div class="catalog-toolbar">
+                    <button class="btn btn-secondary mobile-filter-toggle" id="openFilterBtn">
+                        <i class="fa-solid fa-filter"></i> Фильтры
+                    </button>
+                    
+                    <div class="sort-wrapper">
+                        <label for="sortSelect">Сортировка:</label>
+                        <select id="sortSelect">
+                            <option value="newest">Сначала новые</option>
+                            <option value="price_asc">Сначала дешевле</option>
+                            <option value="price_desc">Сначала дороже</option>
+                            <option value="name_asc">По названию (А-Я)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Сетка товаров -->
+                <div class="product-grid" id="catalogProducts">
+                    <!-- Скелетоны загрузки -->
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                    <div class="product-card skeleton"></div>
+                </div>
+
+                <!-- Сообщение, если ничего не найдено -->
+                <div id="noResults" style="display: none; text-align: center; padding: 40px 0; color: var(--text-muted);">
+                    <i class="fa-solid fa-box-open" style="font-size: 3rem; margin-bottom: 16px; opacity: 0.5;"></i>
+                    <h3>Ничего не найдено</h3>
+                    <p>Попробуйте изменить параметры поиска или фильтры.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+                </a>
+                <p>Магазин автозапчастей в г. Каракол.</p>
+            </div>
+            <div class="footer-contacts">
+                <h3>Контакты</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Иссык-кульская улица, №15 (1 этаж)</p>
+                <p>
+                    <a href="https://wa.me/996507378235" target="_blank" class="phone-link">
+                        <i class="fa-brands fa-whatsapp text-whatsapp"></i> +996 507 378 235
+                    </a>
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Меню</h3>
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">О нас</a>
+                <a href="admin.html" class="admin-link">Вход для админа</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2027 ДИАС-АВТО. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Плавающая кнопка WhatsApp -->
+    <a href="https://wa.me/996507378235" target="_blank" class="floating-whatsapp" aria-label="Написать в WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Скрипты (main.js для меню, catalog.js для товаров) -->
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/catalog.js"></script>
+</body>
+</html>
