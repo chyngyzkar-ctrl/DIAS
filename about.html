@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О магазине | ДИАС-АВТО</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- ШАПКА -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="На главную">
+                <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+            </a>
+            <nav class="main-nav" id="mainNav">
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html" style="color: var(--text-main);">О магазине</a>
+                <a href="contacts.html">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                  <!-- Кнопка переключения темы -->
+                <button class="btn-icon" id="themeToggleBtn" aria-label="Переключить тему" title="Сменить тему">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <a href="cart.html" class="btn-icon" aria-label="Корзина">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <a href="https://wa.me/996507378235" target="_blank" class="btn-icon whatsapp-link desktop-whatsapp" aria-label="Написать в WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-whatsapp"></i>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Заголовок страницы -->
+        <section class="about-hero">
+            <div class="container">
+                <h1>Больше, чем просто<br>магазин запчастей</h1>
+                <p class="text-muted">Надежный поставщик автозапчастей для вашего автомобиля в Караколе.</p>
+            </div>
+        </section>
+
+        <!-- Основной контент -->
+        <section class="container about-content">
+            <div class="about-text">
+                <h2>Кто мы такие</h2>
+                <p>
+                    <strong>ДИАС-АВТО</strong> — это магазин автозапчастей, расположенный в городе Каракол. Мы знаем, как важно для водителя быстро найти нужную деталь, поэтому наш ассортимент ориентирован на самые популярные в нашем регионе автомобили: японские марки (Toyota, Honda, Nissan, Subaru) и современные китайские бренды (Chery, Haval, Geely).
+                </p>
+                <p>
+                    Мы предлагаем как оригинальные комплектующие, так и качественные аналоги от проверенных производителей. Наша цель — чтобы ваш автомобиль всегда был на ходу, а ремонт не превращался в долгий поиск деталей.
+                </p>
+                
+                <div class="about-contacts-mini">
+                    <div class="contact-mini-item">
+                        <i class="fa-solid fa-location-dot text-accent"></i>
+                        <div>
+                            <span>Наш адрес</span>
+                            <strong>Иссык-кульская улица, 15 (1 этаж)</strong>
+                        </div>
+                    </div>
+                    <div class="contact-mini-item">
+                        <i class="fa-brands fa-whatsapp text-whatsapp"></i>
+                        <div>
+                            <span>Связаться с нами</span>
+                            <a href="https://wa.me/996507378235" target="_blank"><strong>+996 507 378 235</strong></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Визуальный блок с картинкой -->
+            <div class="about-visual">
+                <img src="images/about-store.png" alt="Магазин автозапчастей ДИАС-АВТО" loading="lazy">
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="container about-features">
+            <h2 class="section-title text-center" style="text-align: center;">Почему выбирают нас</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-certificate text-accent"></i>
+                    <h3>Гарантия качества</h3>
+                    <p class="text-muted">Работаем только с проверенными поставщиками. Оригинал и качественные аналоги.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fa-solid fa-car-on text-accent"></i>
+                    <h3>Подбор по авто</h3>
+                    <p class="text-muted">Поможем найти деталь точно под вашу марку, модель и год выпуска.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fa-solid fa-boxes-stacked text-accent"></i>
+                    <h3>Широкий ассортимент</h3>
+                    <p class="text-muted">От расходников (масла, фильтры) до сложных узлов (подвеска, двигатель).</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fa-solid fa-headset text-accent"></i>
+                    <h3>Помощь специалиста</h3>
+                    <p class="text-muted">Всегда на связи в WhatsApp, подскажем наличие и поможем с выбором.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Призыв к действию -->
+        <section class="container cta-banner">
+            <div class="cta-content">
+                <h2>Не нашли нужную деталь?</h2>
+                <p class="text-muted">Напишите нам в WhatsApp. Мы поможем подобрать запчасть или найдем её под заказ.</p>
+            </div>
+            <a href="https://wa.me/996507378235" target="_blank" class="btn btn-primary btn-wa-cta">
+                <i class="fa-brands fa-whatsapp"></i> Написать нам
+            </a>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-gear text-accent"></i> ДИАС-<span class="text-accent">АВТО</span>
+                </a>
+                <p>Магазин автозапчастей в г. Каракол.</p>
+            </div>
+            <div class="footer-contacts">
+                <h3>Контакты</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Иссык-кульская улица, №15 (1 этаж)</p>
+                <p>
+                    <a href="https://wa.me/996507378235" target="_blank" class="phone-link">
+                        <i class="fa-brands fa-whatsapp text-whatsapp"></i> +996 507 378 235
+                    </a>
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Меню</h3>
+                <a href="catalog.html">Каталог</a>
+                <a href="about.html">О нас</a>
+                <a href="admin.html" class="admin-link">Вход для админа</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2027 ДИАС-АВТО. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/996507378235" target="_blank" class="floating-whatsapp" aria-label="Написать в WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
